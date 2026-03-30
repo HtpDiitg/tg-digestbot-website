@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інструкція — Основний бот | Digest Bot</title>
+<meta name="description" content="Покрокова інструкція з налаштування Основного бота Digest Bot у Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0a0f1a;--ink-2:#1c2438;--paper:#f5f2eb;--paper-2:#ede9df;--blue:#1a4fff;--blue-dark:#0f2db8;--blue-glow:rgba(26,79,255,0.12);--green:#0d6e39;--green-lt:#e6f4ed;--muted:#6b7591;--border:rgba(10,15,26,0.10);--r:10px;--font-head:'Unbounded',sans-serif;--font-body:'Golos Text',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(245,242,235,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-head);font-weight:900;font-size:1rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:var(--blue)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:0.875rem;font-weight:500;transition:color 0.2s}
+.nav-back:hover{color:var(--ink)}
+.nav-cta{background:var(--blue);color:#fff;padding:10px 22px;border-radius:6px;font-size:0.875rem;font-weight:600;transition:background 0.2s,transform 0.15s}
+.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.guide-hero{padding:120px 40px 50px;max-width:860px;margin:0 auto;text-align:center}
+.guide-hero-tag{display:inline-block;background:var(--blue-glow);border:1px solid rgba(26,79,255,0.2);color:var(--blue);padding:6px 16px;border-radius:100px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:22px}
+.guide-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:18px}
+.guide-hero p{font-size:1rem;color:var(--muted);max-width:520px;margin:0 auto 36px}
+.other-guide{display:inline-flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--border);padding:10px 20px;border-radius:8px;font-size:0.85rem;font-weight:600;color:var(--blue);transition:background 0.2s}
+.other-guide:hover{background:#e8e4d9}
+.guide-layout{max-width:1060px;margin:0 auto;padding:0 40px 100px;display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+.guide-sidebar{position:sticky;top:90px}
+.sidebar-label{font-size:0.63rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;color:var(--muted);margin-bottom:10px;margin-top:20px}
+.sidebar-label:first-child{margin-top:0}
+.sidebar-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:0.83rem;font-weight:500;color:var(--muted);transition:all 0.15s;margin-bottom:2px}
+.sidebar-link:hover{background:var(--paper-2);color:var(--ink)}
+.sidebar-link.active{background:var(--blue-glow);color:var(--blue);font-weight:600}
+.sidebar-link .dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.guide-content{min-width:0}
+.bot-header{display:flex;align-items:center;gap:20px;padding:30px 34px;border-radius:16px;margin-bottom:40px;background:var(--ink);color:#fff}
+.bot-header-emoji{font-size:2.6rem;flex-shrink:0}
+.bot-header h2{font-size:1.5rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:4px}
+.bot-header p{font-size:0.87rem;opacity:.65;margin-bottom:14px}
+.bot-header-link{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:9px 18px;border-radius:8px;font-weight:700;font-size:0.83rem;transition:background 0.2s}
+.bot-header-link:hover{background:rgba(255,255,255,0.25)}
+.step-block{margin-bottom:28px;scroll-margin-top:100px}
+.step-block-hdr{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.step-badge{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:0.82rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-block-hdr h3{font-size:1.05rem;font-weight:700}
+.step-body{background:var(--paper-2);border-radius:12px;padding:22px 26px;border:1px solid var(--border)}
+.step-body p{font-size:0.88rem;color:var(--ink);line-height:1.7;margin-bottom:10px}
+.step-body p:last-child{margin-bottom:0}
+.option-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.option-item{display:flex;align-items:flex-start;gap:12px;background:#fff;border-radius:10px;padding:14px 16px;border:1px solid var(--border)}
+.option-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.option-title{font-size:0.88rem;font-weight:700;margin-bottom:2px}
+.option-desc{font-size:0.8rem;color:var(--muted);line-height:1.55}
+.option-badge{display:inline-block;background:var(--blue-glow);color:var(--blue);font-size:0.66rem;font-weight:700;padding:2px 8px;border-radius:100px;margin-left:6px}
+.option-badge.green{background:var(--green-lt);color:var(--green)}
+.tag-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag-pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--border);padding:5px 11px;border-radius:100px;font-size:0.78rem;font-weight:500}
+.tip-box{display:flex;gap:12px;background:var(--green-lt);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:12px}
+.tip-box p{font-size:0.85rem;color:#0a3d20;line-height:1.6}
+.warn-box{display:flex;gap:12px;background:#fff8e6;border-left:3px solid #d4a017;border-radius:0 10px 10px 0;padding:14px 18px;margin-top:12px}
+.warn-box p{font-size:0.85rem;color:#5a3a00;line-height:1.6}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.menu-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.menu-item-icon{font-size:1.1rem;flex-shrink:0}
+.menu-item-name{font-size:0.84rem;font-weight:700;margin-bottom:2px}
+.menu-item-desc{font-size:0.77rem;color:var(--muted)}
+.final-cta{background:var(--ink);border-radius:16px;padding:40px;text-align:center;color:#fff;margin-top:20px}
+.final-cta h3{font-size:1.3rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:10px}
+.final-cta p{font-size:0.88rem;opacity:.55;max-width:380px;margin:0 auto 24px}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-blue{display:inline-flex;align-items:center;gap:7px;background:var(--blue);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:0.88rem;transition:background 0.2s}
+.btn-blue:hover{background:var(--blue-dark)}
+.btn-ghost{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.1);color:#fff;padding:12px 22px;border-radius:8px;font-weight:600;font-size:0.88rem;border:1.5px solid rgba(255,255,255,0.2);transition:background 0.2s}
+.btn-ghost:hover{background:rgba(255,255,255,0.18)}
+footer{background:var(--ink);color:rgba(255,255,255,0.4);padding:28px 40px;text-align:center;font-size:0.8rem}
+footer strong{color:rgba(255,255,255,0.75)}
+footer a{color:rgba(255,255,255,0.4)}
+footer a:hover{color:rgba(255,255,255,0.7)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.guide-layout{grid-template-columns:1fr}.guide-sidebar{display:none}.guide-hero{padding:100px 20px 36px}.guide-layout{padding:0 20px 60px}nav{padding:16px 20px}.menu-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">📰 <span>Digest</span>Bot</div>
+  <a href="index.html" class="nav-back">← Назад на головну</a>
+  <a href="https://t.me/daily_portion_of_news_bot" class="nav-cta" target="_blank">Відкрити бот →</a>
+</nav>
+
+<div class="guide-hero">
+  <div class="guide-hero-tag">📰 Основний бот · Інструкція</div>
+  <h1>Налаштування<br>Основного бота</h1>
+  <a href="guide-senior.html" class="other-guide">🌿 Інструкція для Бота для старших →</a>
+</div>
+
+<div class="guide-layout">
+  <aside class="guide-sidebar">
+    <div class="sidebar-label">Кроки налаштування</div>
+    <a href="#start" class="sidebar-link"><span class="dot"></span>Крок 1 — Запуск</a>
+    <a href="#tags" class="sidebar-link"><span class="dot"></span>Крок 2 — Теги</a>
+    <a href="#exclude" class="sidebar-link"><span class="dot"></span>Крок 3 — Виключення</a>
+    <a href="#importance" class="sidebar-link"><span class="dot"></span>Крок 4 — Важливість</a>
+    <a href="#format" class="sidebar-link"><span class="dot"></span>Крок 5 — Формат</a>
+    <a href="#time" class="sidebar-link"><span class="dot"></span>Крок 6 — Час</a>
+    <a href="#feedback" class="sidebar-link"><span class="dot"></span>Крок 7 — 👍/👎</a>
+    <a href="#extra" class="sidebar-link"><span class="dot"></span>Додаткові функції</a>
+    <div class="sidebar-label" style="margin-top:24px;">Інші сторінки</div>
+    <a href="index.html" class="sidebar-link"><span class="dot"></span>Головна</a>
+    <a href="guide-senior.html" class="sidebar-link"><span class="dot"></span>Бот для старших</a>
+  </aside>
+
+  <main class="guide-content">
+    <div class="bot-header reveal">
+      <div class="bot-header-emoji">📰</div>
+      <div>
+        <h2>Основний бот</h2>
+        <p>Повна персоналізація</p>
+        <a href="https://t.me/daily_portion_of_news_bot" class="bot-header-link" target="_blank">✈️ Відкрити в Telegram</a>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="start">
+      <div class="step-block-hdr"><div class="step-badge">1</div><h3>Запусти бота</h3></div>
+      <div class="step-body">
+        <p>Відкрий бота за посиланням <strong>@daily_portion_of_news_bot</strong> і натисни кнопку <strong>START</strong> або надішли команду <strong>/start</strong>.</p>
+        <p>Бот відповість привітанням та відкриє головне меню з усіма налаштуваннями.</p>
+        <div class="tip-box"><p>💡 Щоб повернутись до головного меню — надішли команду <strong>/menu</strong> або натисни кнопку <strong>⬅️ Назад</strong> у будь-якому підменю.</p></div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="tags">
+      <div class="step-block-hdr"><div class="step-badge">2</div><h3>Обери теги — теми? які тебе цікавлять</h3></div>
+      <div class="step-body">
+        <p>Натисни <strong>🏷 Теги</strong> у головному меню. З'явиться список із тегів. Обирай теми, новини з яких хочеш отримувати.</p>
+        <div class="warn-box"><p>⚠️ Якщо не обрати жодного тегу — бот надсилатиме всі новини без фільтрації.</p></div>
+        <div class="tag-grid">
+          <span class="tag-pill">🇺🇦 Україна</span><span class="tag-pill">🏛 Київ</span><span class="tag-pill">🏙 Львів</span>
+          <span class="tag-pill">⚔️ Україна-росія: війна</span><span class="tag-pill">💥 Удари по росії</span><span class="tag-pill">🚀 Обстріли України</span>
+          <span class="tag-pill">🏛 Політика</span><span class="tag-pill">🌍 Світ</span>
+          <span class="tag-pill">💼 Бізнес</span><span class="tag-pill">📈 Інвестиції</span><span class="tag-pill">💻🇺🇦 Українське ІТ</span><span class="tag-pill">🔐 Кібербезпека</span>
+          <span class="tag-pill">💻 Технології</span><span class="tag-pill">🔬 Наука</span><span class="tag-pill">❤️ Здоров'я</span><span class="tag-pill">🚔 Злочини</span>
+          <span class="tag-pill">⚽️ Футбол</span><span class="tag-pill">🥊 Бокс</span><span class="tag-pill">🏀 Баскетбол</span><span class="tag-pill">🎾 Теніс</span><span class="tag-pill">🏎 Формула 1</span>
+          <span class="tag-pill">😄 Гумор</span><span class="tag-pill">📊 Аналітика</span><span class="tag-pill">📌 Інше</span>
+        </div>
+        <div class="tip-box"><p>💡 Натисни <strong>💾 Зберегти</strong> після вибору. Кнопка <strong>⬅️ Назад</strong> повертає до меню без збереження.</p></div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="exclude">
+      <div class="step-block-hdr"><div class="step-badge">3</div><h3>Виключи теги яких не хочеш бачити</h3></div>
+      <div class="step-body">
+        <p>Натисни <strong>🚫 Виключити теги</strong>. Теги позначені <strong>🚫</strong> — виключено, <strong>✅</strong> — показується.</p>
+        <p>Новини з виключеними тегами <em>ніколи</em> не потраплять у дайджест.</p>
+        <div class="option-list">
+          <div class="option-item"><span class="option-icon">🔞</span><div><div class="option-title">Чутливий контент</div><div class="option-desc">Додатково: натисни <strong>🔞 Чутливий контент</strong> — приховує графічні деталі, залишає важливі новини з позначкою ⚠️.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="importance">
+      <div class="step-block-hdr"><div class="step-badge">4</div><h3>Встанови рівень важливості</h3></div>
+      <div class="step-body">
+        <p>Натисни <strong>⚡️ Важливість</strong>. Цей параметр визначає поріг відбору новин і <strong>кількість постів</strong> у дайджесті.</p>
+        <div class="option-list">
+          <div class="option-item"><span class="option-icon">📰</span><div><div class="option-title">Хочу знати все! <span class="option-badge">24 новини</span></div><div class="option-desc">Всі новини від мінімального порогу.</div></div></div>
+          <div class="option-item"><span class="option-icon">🔍</span><div><div class="option-title">Середнє (важливі події) <span class="option-badge">16 новин</span></div><div class="option-desc">Новини з середньою та високою оцінкою.</div></div></div>
+          <div class="option-item"><span class="option-icon">🔥</span><div><div class="option-title">Тільки найважливіше <span class="option-badge green">8 новин</span></div><div class="option-desc">Лише топ-новини з найвищою оцінкою.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="format">
+      <div class="step-block-hdr"><div class="step-badge">5</div><h3>Обери формат та стиль</h3></div>
+      <div class="step-body">
+        <p>Натисни <strong>📋 Формат дайджесту</strong>:</p>
+        <div class="option-list">
+          <div class="option-item"><span class="option-icon">📄</span><div><div class="option-title">Одним повідомленням</div><div class="option-desc">Всі новини в одному великому повідомленні. Кнопки 👍/👎 недоступні.</div></div></div>
+          <div class="option-item"><span class="option-icon">📬</span><div><div class="option-title">Окремими постами <span class="option-badge green">рекомендовано для персоналізації</span></div><div class="option-desc">Кожна новина — окреме повідомлення з кнопками 👍/👎. Реакції навчають бота твоїм вподобанням.</div></div></div>
+        </div>
+        <p style="margin-top:14px;">Також обери <strong>✍️ Стиль постів</strong>:</p>
+        <div class="option-list">
+          <div class="option-item"><span class="option-icon">⚡️</span><div><div class="option-title">Коротко (1–2 речення)</div><div class="option-desc">Тільки головне. Ідеально коли часу обмаль.</div></div></div>
+          <div class="option-item"><span class="option-icon">📰</span><div><div class="option-title">Збалансовано (до 5 речень)</div><div class="option-desc">Більше інформації. Краще розуміння події.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="time">
+      <div class="step-block-hdr"><div class="step-badge">6</div><h3>Встанови час отримання</h3></div>
+      <div class="step-body">
+        <p>Натисни <strong>🕐 Час отримання</strong>. Можна обрати <strong>1 або 2</strong> часи доставки.</p>
+        <p>Доступні варіанти: <strong>11:00, 18:00, 19:00, 20:00, 21:00, 22:00</strong>.</p>
+        <div class="warn-box"><p>📌 Якщо обираєш 2 часи — один з них обов'язково має бути <strong>11:00</strong>. Наприклад: 11:00 + 20:00.</p></div>
+        <div class="tip-box"><p>💡 Хочеш дайджест прямо зараз? Натисни <strong>📬 Отримати зараз</strong> у головному меню.</p></div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="feedback">
+      <div class="step-block-hdr"><div class="step-badge">7</div><h3>Навчай бота реакціями 👍/👎</h3></div>
+      <div class="step-body">
+        <p>У форматі <strong>«Окремі пости»</strong> під кожною новиною з'являються кнопки 👍 та 👎.</p>
+        <p><strong>👍</strong> — підвищує пріоритет схожих тем у майбутніх дайджестах.</p>
+        <p><strong>👎</strong> — знижує пріоритет схожого контенту.</p>
+        <div class="tip-box"><p>🎯 Ефект накопичується поступово. Після 20–30 реакцій дайджест помітно підлаштується під твої вподобання.</p></div>
+      </div>
+    </div>
+
+    <div class="step-block reveal" id="extra">
+      <div class="step-block-hdr"><div class="step-badge" style="background:var(--muted);">+</div><h3>Додаткові функції</h3></div>
+      <div class="step-body">
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-item-icon">🍽</div><div><div class="menu-item-name">Рецепти</div><div class="menu-item-desc">Обери категорії кухні — щосуботи о 16:00 приходить рецепт.</div></div></div>
+          <div class="menu-item"><div class="menu-item-icon">⏸</div><div><div class="menu-item-name">Призупинити</div><div class="menu-item-desc">Тимчасово вимкнути дайджест. чи увімкнути в будь-який момент.</div></div></div>
+          <div class="menu-item"><div class="menu-item-icon">💬</div><div><div class="menu-item-name">Підтримка</div><div class="menu-item-desc">Напиши питання чи запропонуй покращення — відповідаємо особисто протягом доби.</div></div></div>
+          <div class="menu-item"><div class="menu-item-icon">💡</div><div><div class="menu-item-name">Запропонувати тег</div><div class="menu-item-desc">Нема потрібного тегу? Запропонуй — розглянемо додавання.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-cta reveal">
+      <div style="font-size:1.8rem;margin-bottom:14px;">🚀</div>
+      <h3>Готовий почати?</h3>
+      <div class="cta-btns">
+        <a href="https://t.me/daily_portion_of_news_bot" class="btn-blue" target="_blank">📰 Відкрити Основний бот</a>
+        <a href="guide-senior.html" class="btn-ghost">🌿 Бот для старших →</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p><strong>Digest Bot</strong> — Персоналізований дайджест українських новин · <a href="index.html">Головна</a> · <a href="guide-senior.html">Бот для старших</a></p>
+  <p style="margin-top:6px;">© 2026 · <a href="https://t.me/m_posuvailo">@m_posuvailo</a></p>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const links=document.querySelectorAll('.sidebar-link');
+window.addEventListener('scroll',()=>{let cur='';document.querySelectorAll('[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});links.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+cur)l.classList.add('active')})});
+</script>
+</body>
+</html>
